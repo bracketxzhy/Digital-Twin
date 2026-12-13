@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#203322">
+<meta name="description" content="Explore Digital Twin World, a voxel home for your AI assistant. Try conversations, the Memory Chest, six tools, saved work, and doorstep messages in a hands-on tour.">
+<title>Digital Twin World — Interactive Tour</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23306b44' d='M1 6l11-5 11 5v12l-11 5-11-5z'/%3E%3Cpath fill='%239ed455' d='M1 6l11-5 11 5-11 5z'/%3E%3C/svg%3E">
+<!-- STYLES -->
+</head>
+<body class="tour">
+<!-- APP -->
+<header class="tour-top"><div class="mode"><span class="leaf"></span>Interactive tour <span class="sample">Sample data</span></div><button class="pixel-button" id="guide-open">Field guide</button></header>
+<div id="intro"><h1 aria-label="Digital Twin World"><svg id="logo" role="img" aria-label="Digital Twin World"></svg></h1><p>A little voxel home for your AI assistant.</p></div>
+<div class="tour-bottom">
+  <p id="tour-copy" aria-live="polite">Click the house to meet your twin, or pick a stop below.</p>
+  <nav id="hotbar" aria-label="Explore the app"></nav>
+</div>
+<dialog id="guide" aria-labelledby="guide-title">
+  <header class="panel-head"><h2 id="guide-title">Field guide</h2><button class="pixel-button" id="guide-close" aria-label="Close field guide">×</button></header>
+  <section class="panel-body"><h3>Welcome to Digital Twin World</h3>
+  <p>The house is your workspace. Walk in to talk to your AI assistant, choose what it remembers, and give it work to do.</p>
+  <p class="sample-note"><b>Interactive sample.</b> The tour uses the app’s 3D world and controls with fictional data and scripted replies. Nothing is sent to a model or saved after a refresh.</p>
+  <h3>Try a book club invitation</h3>
+  <ol><li>Open <b>Memories</b> to check the meeting time.</li><li>Choose <b>Tools</b> and run the feather to try Writer. Select other items on the wall for different tasks.</li><li>Go <b>Outside</b>. Once the task finishes, your twin walks out to deliver a message. Select <b>Open result</b> to edit the invitation.</li></ol>
+  <p>Use the numbered slots to jump between scenes. Press Esc to close a panel or leave the house.</p>
+  <details><summary>Run the full app locally</summary><p>Install Python 3.11+ and Node.js 18+. From the project root, run these commands in PowerShell:</p><pre>py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+npm.cmd --prefix frontend ci
+.\.venv\Scripts\python.exe -m uvicorn backend.app.web:app --host 127.0.0.1 --port 8000</pre><p>Open <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener">the local app</a>. To enable AI replies, set AI_PROVIDER, AI_BASE_URL, AI_MODEL, and AI_API_KEY in your local .env file. See the README for details.</p></details>
+  <details><summary>What happens to my data in the full app?</summary><p>Memories and results stay in local SQLite storage. Chat history stays in your browser. Model requests send your prompt, relevant context, and selected memories to the provider you configure. The server keeps the key. Research organizes supplied sources; Automation drafts workflows without running external actions.</p></details>
+  <div class="actions"><button class="pixel-button" id="guide-start">Enter the house</button><a id="live-link" class="pixel-button secondary" href="/" hidden>Open local app</a></div></section>
+</dialog>
+<!-- SCRIPT -->
+</body></html>

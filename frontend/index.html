@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193629">
+  <title>AI Digital Twin World</title>
+  <link rel="icon" href="/assets/sprout.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/world.css?v=2">
+  <script type="module" src="/assets/app.js?v=3"></script>
+</head>
+<body>
+  <main id="world-app" data-view="world">
+    <canvas id="world-canvas" aria-label="Interactive voxel homestead"></canvas>
+    <noscript><p class="scene-failure">Enable JavaScript to explore Digital Twin World.</p></noscript>
+    <div id="scene-failure" class="scene-failure" hidden>3D isn't available in this browser. You can still use the house controls.</div>
+    <div id="veil" aria-hidden="true"></div>
+    <div id="world-hud" aria-label="World">
+      <h1 class="sr-only">AI Digital Twin World</h1>
+      <div class="world-entry">
+        <button class="pixel-button enter" data-act="enter" aria-label="Enter My World"><span data-icon="door"></span> Enter My World <span class="keycap">E</span></button>
+      </div>
+    </div>
+    <header id="house-hud" class="house-title" hidden>
+      <div><span data-icon="sprout"></span> YOUR HOMESTEAD</div>
+      <h1>Oak House</h1>
+      <p id="house-subtitle">Choose an object to interact.</p>
+    </header>
+    <button id="settings" class="pixel-button gear" aria-label="World settings" title="World settings" data-act="settings"><span data-icon="settings"></span></button>
+    <div id="scene-controls" hidden aria-label="House objects"></div>
+    <div id="task-beacon" class="task-beacon" aria-live="polite" hidden></div>
+    <div id="object-tip" class="object-tip" hidden></div>
+    <section id="proactive" class="proactive" aria-labelledby="event-label" aria-describedby="event-message" hidden></section>
+    <div id="panel-root"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <div id="scene-status" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>

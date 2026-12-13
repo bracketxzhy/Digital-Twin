@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+/.twin.sqlite3*
+/frontend/node_modules/
+/.claude/
+/prepared resources/
+/*.pdf
+/.twin-data/
+*.log
+.DS_Store
+Thumbs.db

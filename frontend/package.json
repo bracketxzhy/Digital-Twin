@@ -1,0 +1,15 @@
+{
+  "name": "digital-twin-world",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check app.js && node --check api.js && node --check panels.js && node --check scene.js && node --check preferences.js && node --check tour.js && node --check tour-data.js && node --check build-tour.js",
+    "build:tour": "node build-tour.js"
+  },
+  "dependencies": {
+    "three": "0.179.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
