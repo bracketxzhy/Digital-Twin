@@ -29,6 +29,7 @@ const state = {
   selected:null, editor:null, panelError:'', filters:{search:'',category:''}, toolDraft:null,
   chat:{messages:load('chat',[]),useMemories:load('use-memories',true),used:[],partial:'',error:'',controller:null,candidates:[],event:null,streaming:null,extracting:false}
 };
+let outdoors;
 let scene, renderedPanel=null, closeTimer, toastTimer, actionTimer, taskTimer, currentHover=null;
 let returnFocus=null, pendingPanel=null, refreshVersion=0, eventVersion=0, eventBusy=false, taskBusy=false;
 const acknowledged = new Set();
@@ -59,7 +60,7 @@ function hover(id) {
   currentHover=id;
   shell.classList.toggle('house-hover',id==='house');
   const tip=$('object-tip');
-  tip.textContent=actions[id]?.[0] || '';
+  tip.textContent=outdoors?.label(id) || actions[id]?.[0] || '';
   tip.hidden=!id || state.transitioning || !!state.panel;
 }
 function positionTargets() {
@@ -76,6 +77,7 @@ function positionTargets() {
       }
     }
   }
+  outdoors?.position(scene);
   if (currentHover && !$('object-tip').hidden) {
     const pos=scene.project(currentHover);
     if (pos) {$('object-tip').style.left=`${pos.x|0}px`;$('object-tip').style.top=`${pos.y|0}px`;}
@@ -113,10 +115,11 @@ function renderScene() {
       beacon.innerHTML=`${icon(task.tool_id)}<div><strong>${esc(tool)}</strong><span>${esc(task.error || task.status)}</span></div>${button}`;
     }
   }
-  scene?.setState({view:state.view,panel:state.panel,tool:working(state.task)?state.task.tool_id:state.tool,mood:state.mood,event:state.event,unread:state.unread,reducedMotion:state.reducedMotion});
+  outdoors?.update();
+  scene?.setState({view:state.view,panel:state.panel,tool:working(state.task)?state.task.tool_id:state.tool,mood:state.mood,event:outdoors?.busy()?null:state.event,unread:state.unread,reducedMotion:state.reducedMotion,environment:outdoors?.data});
   if (state.panel) hover(null);
   const event=state.event;
-  bubble.hidden=inHouse || state.transitioning || !!state.panel || !event || state.arrived!==event.id;
+  bubble.hidden=inHouse || state.transitioning || !!state.panel || outdoors?.busy() || !event || state.arrived!==event.id;
   if (event && bubble.dataset.event!==event.id) {
     bubble.dataset.event=event.id;
     const type=String(event.type).replaceAll('_',' ');
@@ -176,7 +179,7 @@ function close(restore=true) {
 function arrive(view) {
   if (state.view!==view) return;
   state.shownView=view;state.transitioning=false;
-  announce(view==='house'?'Entered Oak House.':'Returned to the World.');
+  announce(view==='house'?`Entered ${document.querySelector('#house-hud h1').textContent}.`:'Returned to the World.');
   render();
   const after=pendingPanel;pendingPanel=null;
   if (after) after();
@@ -184,7 +187,7 @@ function arrive(view) {
   else document.querySelector('[data-act="enter"]')?.focus({preventScroll:true});
 }
 function travel(view,after=null) {
-  if (state.transitioning) return;
+  if (state.transitioning || (view==='house' && outdoors?.busy())) return;
   if (state.shownView===view) {after?.();return;}
   if (state.panel) close(false);
   hover(null);pendingPanel=after;state.transitioning=true;state.view=view;
@@ -198,6 +201,7 @@ function arrivalMessage(id) {
 function openTool(id, draft=null) {state.tool=id;state.toolDraft=draft;open('tool');}
 function select(id) {
   if (state.transitioning || (state.panel && state.panel!=='chat')) return;
+  if (state.shownView==='world' && outdoors?.select(id)) return;
   if (id==='house') travel('house');
   else if(id==='door') travel('world');
   else if(id==='villager') {
@@ -221,7 +225,7 @@ function showFallback() {
 try {
   const {createScene}=await import('./scene.js');
   const canvas=$('world-canvas');
-  scene=createScene(canvas,{onHover:hover,onSelect:select,onArrive:arrive,onArrivalMessage:arrivalMessage,onFrame:positionTargets});
+  scene=createScene(canvas,{onHover:hover,onSelect:select,onArrive:arrive,onArrivalMessage:arrivalMessage,onFrame:positionTargets,onReached:(id,stage)=>outdoors?.reached(id,stage)});
   canvas.addEventListener('webglcontextlost',()=>{
     const lost=scene;scene=null;lost?.destroy();
     hover(null);showFallback();
@@ -318,6 +322,7 @@ async function chatSend(text, retry=false) {
     if(chat.messages.at(-1)?.role==='assistant') chat.messages.pop();
   } else {
     if (!text.trim()) return;
+    if (outdoors?.fromChat(text.trim())) {chat.draft='';return;}
     chat.messages.push({role:'user',content:text.trim()});
     if ($('chat-input')) $('chat-input').value='';
   }
@@ -530,4 +535,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden) pollEvent
 const eventTimer=setInterval(pollEvents,3500);
 render();
 export const ready=syncData(true).catch(e=>toast(e.message));
+if ($('environment-root')) {
+  const {createEnvironment}=await import('./environment.js');
+  outdoors=createEnvironment({state,renderScene,toast,syncData,close,travel,hasScene:()=>!!scene});
+  outdoors.start().catch(e=>toast(e.message));
+}
 export {state,travel,open,openTool,close,select,renderPanel,chooseEvent};

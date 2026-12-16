@@ -5,11 +5,14 @@ from fastapi.responses import FileResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from backend.app.main import app
+from backend.app.environment import router as environment_router
+
+app.include_router(environment_router)
 
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
-ASSETS = {name: FRONTEND / name for name in ("app.js", "api.js", "preferences.js", "panels.js", "scene.js", "world.css", "sprout.svg")}
+ASSETS = {name: FRONTEND / name for name in ("app.js", "api.js", "preferences.js", "panels.js", "scene.js", "environment.js", "environment.css", "world.css", "sprout.svg")}
 VENDOR = {name: FRONTEND / "node_modules" / "three" / "build" / name for name in ("three.module.js", "three.core.js")}
 
 

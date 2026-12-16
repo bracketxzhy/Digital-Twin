@@ -1,0 +1,27 @@
+#environment-root{position:relative;z-index:6}
+#world-id,#world-actions,#walk-status{position:fixed;display:flex;gap:7px;align-items:center;z-index:4}
+#world-id,#walk-status{border:2px solid #1a271c;background:#243a2de8;color:#f6ebc6;box-shadow:inset 2px 2px #7f9264,3px 4px #17271990;padding:10px 13px;font:700 14px/1.35 var(--mono)}
+#world-id{top:18px;left:18px;max-width:65vw;overflow-wrap:anywhere}
+#world-id [data-icon]{width:29px;height:29px}
+#world-id small,.env-row small{display:block;font-size:11px;font-weight:400}
+#world-actions,#walk-status{left:50%;bottom:28px;transform:translateX(-50%);max-width:96vw}
+#world-actions{background:#30281eac;outline:2px solid #30281e;padding:4px;gap:4px;box-shadow:0 4px #221d14a8}
+#world-actions .pixel-button{min-height:39px;box-shadow:inset 2px 2px #fff6d0,inset -2px -3px #96765070}
+#environment-root dialog{color:var(--ink);width:min(520px,94vw);padding:0;border:0;background:transparent;overflow:visible;max-width:96vw;max-height:95dvh}
+#environment-root dialog::backdrop{background:#16231463}
+#environment-root .panel-body{overflow-wrap:anywhere}
+#environment-root pre{max-height:33vh;overflow:auto;white-space:pre-wrap;background:#f9efd8;border:1px solid #947e5a;padding:10px}
+#environment-root .panel-body p{font-size:14px}
+#environment-root .hint,#environment-root .stamp{font-size:12px!important}
+#environment-root fieldset{border:2px solid #bba884;display:grid;gap:5px;font-size:14px}
+#environment-root input[type=checkbox]{accent-color:#416738}
+#environment-root .env-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #c4ae83;padding-top:8px}
+#environment-root>.proactive{position:fixed;pointer-events:none}
+#environment-root .env-row small{font-family:var(--mono)}
+#environment-root .actions{margin-top:10px}
+#object-tip{max-width:min(300px,65vw);white-space:normal;overflow-wrap:anywhere}
+#world-app:not(.fallback) .world-entry:not(:focus-within){opacity:0;pointer-events:none}
+#world-app:not(.fallback) .world-entry:not(:focus-within) button{pointer-events:none}
+#world-app .world-entry:focus-within{bottom:95px}
+#world-canvas{touch-action:none}
+@media(max-width:560px){#world-actions .pixel-button{font-size:11px;padding:6px;gap:3px}#world-actions [data-icon]{width:13px;height:13px}#world-id{left:10px;top:10px;padding:6px}#walk-status{width:max-content;flex-wrap:wrap}#world-actions{bottom:14px}}

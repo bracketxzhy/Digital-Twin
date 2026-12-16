@@ -10,11 +10,13 @@
 <!-- STYLES -->
 </head>
 <body class="tour">
+<div id="environment-root"></div>
 <!-- APP -->
 <header class="tour-top">
   <div class="mode"><span class="leaf"></span>Interactive tour <span class="sample">Sample data</span></div>
   <div class="tour-links">
-    <a class="repo-link" href="https://github.com/bracketxzhy/Twin-world" target="_blank" rel="noopener noreferrer" aria-label="View Twin-world on GitHub (opens in a new tab)" title="View on GitHub">
+    <select id="tour-time" class="pixel-button" aria-label="World time" title="World time"><option value="auto">Local time</option><option value="sunrise">Sunrise</option><option value="day">Day</option><option value="sunset">Sunset</option><option value="night">Night</option></select>
+    <a class="repo-link" href="https://github.com/bracketxzhy/Digital-Twin" target="_blank" rel="noopener noreferrer" aria-label="View Digital-Twin on GitHub (opens in a new tab)" title="View on GitHub">
       <svg viewBox="2 3 12 13.3" fill="currentColor" aria-hidden="true"><path d="M5.47 15.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38a8 8 0 0 1-5.06 0Z"/></svg>
     </a>
     <button class="pixel-button" id="guide-open">Field guide</button>
@@ -30,6 +32,7 @@
   <section class="panel-body"><h3>Welcome to Digital Twin World</h3>
   <p>The house is your workspace. Walk in to talk to your AI assistant, choose what it remembers, and give it work to do.</p>
   <p class="sample-note"><b>Interactive sample.</b> The tour uses the app’s 3D world and controls with fictional data and scripted replies. Nothing is sent to a model or saved after a refresh.</p>
+  <p>Drag outside to look around and scroll to zoom. Choose a time of day to see the light change inside and outside. In the local app, the gate manages folder access, marked trees represent resources, and the wooden plus sign adds neighboring agents. The tour cannot access files or contact other agents.</p>
   <h3>Try a book club invitation</h3>
   <ol><li>Open <b>Memories</b> to check the meeting time.</li><li>Choose <b>Tools</b> and run the feather to try Writer. Select other items on the wall for different tasks.</li><li>Go <b>Outside</b>. Once the task finishes, your twin walks out to deliver a message. Select <b>Open result</b> to edit the invitation.</li></ol>
   <p>Use the numbered slots to jump between scenes. Press Esc to close a panel or leave the house.</p>

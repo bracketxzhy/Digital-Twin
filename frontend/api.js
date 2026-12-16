@@ -1,4 +1,5 @@
 const prefix = '/api';
+const agent = new URLSearchParams(location.search).get('agent') || 'home';
 
 function reason(status) {
   if (status === 503) return 'The AI service is not configured or its protocol is unsupported.';
@@ -12,7 +13,7 @@ async function send(path, {method='GET', body, signal, timeout=12000}={}) {
   try {
     const res = await fetch(prefix + path, {
       method, signal: signal ? AbortSignal.any([deadline, signal]) : deadline,
-      headers: body === undefined ? undefined : {'Content-Type':'application/json'},
+      headers: {'X-Agent-Id':agent, 'X-World-Action':'interactive', ...(body===undefined?{}:{'Content-Type':'application/json'})},
       body: body === undefined ? undefined : JSON.stringify(body), cache:'no-store'
     });
     if (!res.ok) {

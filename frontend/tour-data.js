@@ -27,6 +27,30 @@ const data={memories,artifacts,tools,tasks:[],events:[]};
 const chat=[{role:'user',content:'What did we decide for book club?'},{role:'assistant',content:'Saturday at 3 pm, upstairs at Oak Library. The theme is travel writing. Would you like to draft an invitation?'}];
 export function load(key,fallback){return key==='chat'?chat:fallback;}
 export function save(){}
+
+export function createEnvironment({renderScene,toast}) {
+  const time=document.getElementById('tour-time');
+  const agent={id:'home',zone_id:'home'};
+  const data={agent,agents:[agent],plots:[],nodes:[{id:'folder'},{id:'cloud'}],clock:{mode:time.value}};
+  const features={
+    gate:['Permission Gate','In the local app, grant or revoke folder access and review file activity here.'],
+    'add-agent':['Add Agent','In the local app, add a neighbor with separate memories and permissions.'],
+    'tree:folder':['Folder connector','Connect a folder in the local app to create a plot in the yard.'],
+    'tree:cloud':['Cloud service','This tree marks a cloud connector that is not connected.']
+  };
+  return {
+    data, busy:()=>false, fromChat:()=>false, update(){}, position(){},
+    async start(){
+      time.addEventListener('change',()=>{data.clock={mode:time.value};renderScene();});
+      renderScene();
+    },
+    label:id=>features[id]?.[0],
+    select(id){
+      if(!features[id])return false;
+      toast(features[id][1]);return true;
+    }
+  };
+}
 function event(message,taskId=null,due=Date.now()){
   const entry=make({message,type:taskId?'task_completed':'reminder',mock:true,related_task_id:taskId,status:'pending',due});
   data.events.push(entry);return entry;

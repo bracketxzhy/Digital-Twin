@@ -6,11 +6,15 @@ from fastapi.testclient import TestClient
 
 from backend.app.config import Settings, get_settings
 from backend.app.main import app
+from backend.app.storage import TwinStore, get_store
 
 
 class AppTests(unittest.TestCase):
     def setUp(self):
         self.settings = Settings(_env_file=None, ai_provider='ChatGPT', ai_base_url='https://example.com', ai_model='test-model', ai_api_key='test-secret')
+        store = TwinStore(':memory:')
+        self.addCleanup(store.close)
+        app.dependency_overrides[get_store] = lambda: store
         app.dependency_overrides[get_settings] = lambda: self.settings
         self.client = TestClient(app)
         self.addCleanup(app.dependency_overrides.clear)

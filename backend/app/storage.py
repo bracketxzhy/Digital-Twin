@@ -19,12 +19,32 @@ def make_record(**fields) -> dict:
     return {"id": uuid4().hex, "created_at": stamp, "updated_at": stamp, **fields}
 
 
+# Global kinds and agent prefixes are reserved; ordinary home keys never change.
+AGENTS = ":agents"
+MESSAGES = ":messages"
+
+
+def scoped_kind(agent_id: str, kind: str) -> str:
+    if ":" in kind:
+        raise ValueError("Reserved store kind")
+    return kind if agent_id == "home" else f":agent:{agent_id}:{kind}"
+
+
 class TwinStore:
     def __init__(self, path: Path | str):
         self.conn = sqlite3.connect(path, timeout=8, check_same_thread=False)
         self.lock = RLock()
         with self.transaction():
-            self.conn.execute("CREATE TABLE IF NOT EXISTS entries (kind TEXT, id TEXT, data TEXT NOT NULL, PRIMARY KEY(kind,id))")
+            self.conn.execute("BEGIN IMMEDIATE")
+            version = self.conn.execute("PRAGMA user_version").fetchone()[0]
+            if version < 1:
+                self.conn.execute("CREATE TABLE IF NOT EXISTS entries (kind TEXT, id TEXT, data TEXT NOT NULL, PRIMARY KEY(kind,id))")
+                if not self.get(AGENTS, "home"):
+                    self.save(AGENTS, {
+                        "id": "home", "name": "Home", "role": "Personal digital twin",
+                        "zone_id": "home", "workspace": "default", "a2a_enabled": True,
+                    })
+                self.conn.execute("PRAGMA user_version = 1")
 
     @contextmanager
     def transaction(self):
@@ -60,9 +80,16 @@ class TwinStore:
 
     def interrupt_tasks(self) -> None:
         with self.transaction():
-            for task in self.all("task"):
-                if task["status"] in {"queued", "running"}:
-                    self.save("task", {**task, "status": "failed", "error": "The local server restarted before the task finished.", "updated_at": now()})
+            for agent in self.all(AGENTS):
+                kind = scoped_kind(agent["id"], "task")
+                for task in self.all(kind):
+                    if task["status"] in {"queued", "running"}:
+                        self.save(kind, {**task, "status": "failed", "updated_at": now(),
+                                         "error": "The local server restarted before the task finished."})
+            for message in self.all(MESSAGES):
+                if message["status"] in {"pending", "processing"}:
+                    self.save(MESSAGES, {**message, "status": "failed", "updated_at": now(),
+                                         "error": "The local server restarted before the exchange finished."})
 
 
 @lru_cache

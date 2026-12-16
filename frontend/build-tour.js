@@ -8,7 +8,7 @@ const bundle=await build({
   legalComments:'none',metafile:true,
   plugins:[{name:'offline-tour',setup(ctx){
     ctx.onResolve({filter:/^\/vendor\/three\.module\.js$/},()=>({path:resolve('node_modules/three/build/three.module.js')}));
-    ctx.onResolve({filter:/^\.\/(preferences|api)\.js$/},()=>({path:resolve('tour-data.js')}));
+    ctx.onResolve({filter:/^\.\/(preferences|api|environment)\.js$/},()=>({path:resolve('tour-data.js')}));
   }}]
 });
 if(Object.keys(bundle.metafile.inputs).some(file=>/^(api|preferences)\.js$/.test(file))) throw Error('Live data adapter in static tour');
